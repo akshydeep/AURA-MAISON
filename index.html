@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aura Maison | Luxury Clothing</title>
+    <!-- Fonts & Icons -->
+    <link href="https://googleapis.com" rel="stylesheet">
+    <link rel="stylesheet" href="https://cloudflare.com">
+    <style>
+        /* ==========================================
+           CORE RESET & LUXURY BALANCED TRANSITIONS
+           ========================================== */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body { font-family: 'Poppins', sans-serif; color: #111; background-color: #faf8f5; line-height: 1.6; overflow-x: hidden; }
+
+        /* Navigation Menu Structure */
+        .navbar { display: flex; justify-content: space-between; align-items: center; padding: 22px 6%; background-color: #ffffff; position: fixed; top: 0; width: 100%; z-index: 1000; border-bottom: 1px solid #e5dfd5; }
+        .logo { font-family: 'Playfair Display', serif; font-size: 22px; font-weight: 700; letter-spacing: 3px; color: #111; text-transform: uppercase; }
+        .nav-links { display: flex; list-style: none; align-items: center; }
+        .nav-links li { margin-left: 25px; }
+        
+        .luxury-link { text-decoration: none; color: #777; font-size: 12px; text-transform: uppercase; letter-spacing: 1.5px; font-weight: 400; cursor: pointer; padding: 5px 0; background: transparent; border: none; font-family: inherit; transition: all 0.3s ease; }
+        .luxury-link:hover, .luxury-link.active { color: #111; font-weight: 500; border-bottom: 1px solid #111; }
+
+        /* Specialty Nav Action Buttons */
+        .track-nav-btn { background: #eef2f7; color: #2b5a84; border: 1px solid #d4deeb; padding: 7px 16px; font-family: inherit; font-size: 11px; text-transform: uppercase; letter-spacing: 1px; cursor: pointer; }
+        .cust-nav-btn { background: #f2eee9; color: #111; border: 1px solid #e5dfd5; padding: 7px 16px; font-family: inherit; font-size: 11px; text-transform: uppercase; letter-spacing: 1px; cursor: pointer; }
+        .admin-nav-btn { background: #111; color: #fff; border: none; padding: 8px 18px; font-family: inherit; font-size: 11px; text-transform: uppercase; letter-spacing: 1px; cursor: pointer; }
+        .logout-nav-btn { background: #fff5f5; border: 1px solid #ffe3e3; padding: 7px 16px; font-size: 11px; text-transform: uppercase; letter-spacing: 1px; cursor: pointer; color: #c92a2a; font-family: inherit; display: none; }
+
+        /* Dynamic Section Controller Framework Templates */
+        .luxury-section { display: none; padding-top: 100px; min-height: 100vh; opacity: 0; transition: opacity 0.4s ease-in-out; }
+        .luxury-section.active { display: block; opacity: 1; }
+
+        /* Hero Blank Canvas Layer */
+        .hero-canvas { height: calc(100vh - 100px); display: flex; align-items: center; justify-content: center; text-align: center; }
+        .hero-central-text h1 { font-family: 'Playfair Display', serif; font-size: 52px; font-weight: 400; letter-spacing: 2px; margin-bottom: 20px; }
+        .hero-central-text p { font-size: 15px; letter-spacing: 3px; text-transform: uppercase; color: #666; font-weight: 300; margin-bottom: 35px; }
+
+        /* Showroom Interface Layout Setup */
+        .products-wrapper { padding: 60px 8%; text-align: center; }
+        .products-wrapper h2 { font-family: 'Playfair Display', serif; font-size: 32px; font-weight: 400; letter-spacing: 1px; margin-bottom: 50px; }
+        .product-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 50px 35px; }
+        .product-card { background: #ffffff; padding: 0 0 25px 0; border-radius: 0; text-align: left; position: relative; border-bottom: 1px solid #f2eee9; }
+        .product-img-container { width: 100%; height: 420px; overflow: hidden; margin-bottom: 20px; background-color: #f7f7f7; }
+        .product-card img { width: 100%; height: 100%; object-fit: cover; }
+        .product-card h3 { font-family: 'Playfair Display', serif; font-size: 18px; font-weight: 400; color: #111; margin: 0 15px 6px 15px; }
+        .product-card .price { font-size: 14px; font-weight: 500; color: #666; margin: 0 15px 20px 15px; }
+        .buy-btn { display: block; width: calc(100% - 30px); margin: 0 auto; padding: 13px; background-color: #111; color: #fff; border: none; text-transform: uppercase; font-size: 11px; letter-spacing: 1.5px; cursor: pointer; }
+        .delete-btn { position: absolute; top: 15px; right: 15px; background: rgba(255, 255, 255, 0.95); color: #c92a2a; border: 1px solid #ffc9c9; padding: 6px 14px; font-size: 10px; font-weight: 600; text-transform: uppercase; cursor: pointer; z-index: 10; }
+
+        /* Interactive Contact Social Channels Cards Styles */
+        .contact-wrapper { max-width: 500px; margin: 40px auto; padding: 0 20px; }
+        .social-luxury-card { display: flex; align-items: center; background: #ffffff; padding: 22px 30px; margin-bottom: 20px; text-decoration: none; color: #111; border: 1px solid #e5dfd5; transition: all 0.3s ease; }
+        .social-luxury-card:hover { transform: translateY(-3px); border-color: #111; }
+        .social-luxury-card i { font-size: 26px; margin-right: 25px; width: 30px; text-align: center; }
+        .social-luxury-card h4 { font-size: 14px; font-weight: 500; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 3px; }
+        .social-luxury-card p { margin: 0; font-size: 13px; color: #666; }
+        .insta i { color: #e1306c; } .gmail i { color: #db4437; } .whatsapp i { color: #25d366; }
+
+        /* Generic Forms Styling Blocks */
+        .studio-center-panel { max-width: 480px; margin: 40px auto; background: #ffffff; padding: 40px; border: 1px solid #e5dfd5; text-align: center; }
+        .form-group { margin-bottom: 22px; text-align: left; }
+        .form-group label { display: block; font-size: 11px; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 6px; color: #555; }
+        .form-group input, .form-group select { width: 100%; padding: 12px; border: 1px solid #e5dfd5; background: #faf8f5; font-family: inherit; font-size: 13px; }
+        .submit-btn { width: 100%; padding: 14px; background-color: #111; color: #fff; border: none; text-transform: uppercase; font-size: 11px; letter-spacing: 1.5px; cursor: pointer; }
+
+        /* Shared Overlap Modals */
+        .modal { display: none; position: fixed; z-index: 2000; left: 0; top: 0; width: 100%; height: 100%; background-color: rgba(0, 0, 0, 0.4); backdrop-filter: blur(4px); }
+        .modal-content { background-color: #ffffff; margin: 8% auto; padding: 45px; width: 90%; max-width: 480px; position: relative; border: 1px solid #e5dfd5; text-align: center; }
+        .close-btn { position: absolute; right: 25px; top: 15px; font-size: 26px; cursor: pointer; color: #aaa; }
+        .modal-subtitle { font-size: 12px; color: #666; margin-top: -5px; margin-bottom: 25px; }
+
+        /* Logistics Components Styles */
+        .track-search-box { display: flex; margin-bottom: 30px; gap: 10px; }
+        .track-search-box input { flex: 1; padding: 12px; border: 1px solid #e5dfd5; background: #faf8f5; font-size: 13px; }
+        .track-search-box button { background: #111; color: #fff; border: none; padding: 0 25px; font-size: 11px; text-transform: uppercase; cursor: pointer; }
+        .tracking-status { background: #faf8f5; border: 1px solid #e5dfd5; padding: 20px; margin-bottom: 25px; text-align: left; font-size: 13px; }
+        .map-placeholder { height: 150px; background: #ebdcd0; margin-bottom: 30px; display: flex; flex-direction: column; align-items: center; justify-content: center; position: relative; }
+        .pulse-marker { width: 12px; height: 12px; background: #111; border-radius: 50%; margin-bottom: 8px; box-shadow: 0 0 0 0 rgba(17, 17, 17, 0.6); animation: pulse 1.5s infinite; }
+        @keyframes pulse { 70% { box-shadow: 0 0 0 10px rgba(17, 17, 17, 0); } 100% { box-shadow: 0 0 0 0 rgba(17, 17, 17, 0); } }
+        .steps-container { display: flex; justify-content: space-between; font-size: 10px; text-transform: uppercase; }
+        .step { color: #ccc; width: 25%; position: relative; }
+        .step.active { color: #111; font-weight: 600; }
+
+        footer { text-align: center; padding: 35px; background: #111; color: #666; font-size: 11px; letter-spacing: 1px; text-transform: uppercase; margin-top: auto; }
+        @media (max-width: 768px) { .navbar { flex-direction: column; padding: 15px; } .nav-links { margin-top: 15px; flex-wrap: wrap; justify-content: center; } .nav-links li { margin: 6px 10px; } .luxury-section { padding-top: 160px; } }
+    </style>
+</head>
+<body>
+
+    <!-- Fixed Universal Bar Layout Header -->
+    <nav class="navbar">
+        <div class="logo">AURA MAISON</div>
+        <ul class="nav-links">
+            <li><button class="luxury-link active" onclick="openLuxurySection('homeDisplay')">Home</button></li>
+            <li><button class="luxury-link" onclick="openLuxurySection('productDisplay')">Products</button></li>
+            <li><button class="luxury-link" onclick="openLuxurySection('contactDisplay')">Contact</button></li>
+            <li><button class="luxury-link" onclick="openLuxurySection('trackingDisplay')"><i class="fa-solid fa-truck"></i> Trace Order</button></li>
+            <li><button id="custLoginBtn" class="cust-nav-btn" onclick="openLuxurySection('userPanel')">Private Client</button></li>
+            <li><button id="adminLinkBtn" class="admin-nav-btn" onclick="triggerAdminSystem()">Maison Login</button></li>
+            <li><button id="adminLogoutBtn" class="logout-nav-btn" onclick="processAdminLogout()">Logout</button></li>
+        </ul>
+    </nav>
+
+    <!-- SECTION VIEW 1: HOME TAB PLATFORM (MINIMAL LUXURY BRAND STATEMENT) -->
+    <div id="homeDisplay" class="luxury-section luxury-section-home active">
+        <div class="hero-canvas">
+            <div class="hero-central-text">
+                <h1>AURA MAISON</h1>
+                <p>The Epitome of Minimalist Couture & Timeless Elegance</p>
+                <button class="btn-curated" onclick="openLuxurySection('productDisplay')">Enter Exhibition Gallery</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- SECTION VIEW 2: PRODUCT TAB GALLERY SHOWROOM -->
+    <div id="productDisplay" class="luxury-section">
+        <div class="products-wrapper">
+            <h2>The Seasonal Exhibition</h2>
+            <div class="product-grid" id="productGrid">
+                <!-- Loaded dynamically by JS script module hooks -->
+            </div>
+        </div>
+    </div>
+
+    <!-- SECTION VIEW 3: CONTACT TAB CHANNELS CARDS -->
+    <div id="contactDisplay" class="luxury-section">
+        <div class="products-wrapper">
+            <h2>Maison Communications</h2>
+            <div class="contact-wrapper">
+                <a href="https://instagram.com" target="_blank" class="social-luxury-card insta">
+                    <i class="fa-brands fa-instagram"></i>
+                    <div><h4>Instagram Portal</h4><p>@akshydeep</p></div>
+                </a>
+                <a href="mailto:akshydeep@gmail.com" class="social-luxury-card gmail">
+                    <i class="fa-regular fa-envelope"></i>
+                    <div><h4>Official Mail</h4><p>akshydeep@gmail.com</p></div>
+                </a>
+                <a href="https://wa.me" target="_blank" class="social-luxury-card whatsapp">
+                    <i class="fa-brands fa-whatsapp"></i>
+                    <div><h4>Private Assistant Chat</h4><p>+91 99999 99999</p></div>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- SECTION VIEW 4: TRACKING DASHBOARD PANEL VIEW -->
+    <div id="trackingDisplay" class="luxury-section">
+        <div class="products-wrapper">
+            <h2>Logistics Verification</h2>
+            <div class="studio-center-panel" style="max-width: 550px;">
+                <div class="track-search-box">
+                    <input type="text" id="orderIdInput" placeholder="Enter Authentication Signature Key (e.g. ORD-12345)">
+                    <button onclick="trackOrder()">Verify Trace</button>
+                </div>
+                <div id="trackerDashboard" style="display: none;">
+                    <div class="tracking-status"></div>
+                    <div class="map-placeholder">
+                        <div class="pulse-marker"></div>
+                        <p></p>
+                    </div>
+                    <div class="steps-container">
+                        <div class="step">Ordered</div>
+                        <div class="step">Packed</div>
+                        <div class="step">In Transit</div>
+                        <div class="step">Delivered</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SECTION VIEW 5: USER LOGIN FORM TERMINAL TAB -->
+    <div id="userPanel" class="luxury-section">
+        <div class="products-wrapper">
+            <h2>Private Client Verification</h2>
+            <div class="studio-center-panel">
+                <div id="phoneStep">
+                    <div class="form-group">
+                        <label>Registered Phone Line</label>
+                        <input type="tel" id="custPhone" placeholder="+91 XXXXX XXXXX">
+                    </div>
+                    <button type="button" class="submit-btn" onclick="sendOTP()">Request Access Code</button>
+                </div>
+                <div id="otpStep" style="display: none;">
+                    <p class="modal-subtitle">An access token code was generated. Use token entry: 1234</p>
+                    <div class="form-group">
+                        <label>Verification Token Code</label>
+                        <input type="text" id="otpCode" maxlength="4" placeholder="••••">
+                    </div>
+                    <button type="button" class="submit-btn" onclick="verifyOTP()">Verify Identity</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SECTION VIEW 6: CORE ADMIN HUB MANAGEMENT TAB -->
+    <div id="adminDashboard" class="luxury-section">
+        <div class="products-wrapper">
+            <h2>Maison Central Dashboard</h2>
+            <div style="display: flex; flex-wrap: wrap; gap: 40px; max-width: 1000px; margin: 0 auto; text-align: left;">
+                
+                <!-- Admin Left: Upload Block -->
+                <div class="studio-center-panel" style="flex: 1; min-width: 320px; margin: 0;">
+                    <h3 style="font-family:'Playfair Display'; margin-bottom:20px; text-transform:uppercase;">Exhibition Registry</h3>
+                    <form id="uploadForm">
+                        <div class="form-group"><label>Product Title Name</label><input type="text" id="prodName" required></div>
+                        <div class="form-group"><label>Value Pricing (INR ₹)</label><input type="number" id="prodPrice" required></div>
+                        <div class="form-group"><label>Studio HD Image URL</label><input type="url" id="prodImg" required></div>
+                        <button type="submit" class="submit-btn">Publish Exhibition</button>
+                    </form>
+                </div>
+
+                <!-- Admin Right: Tracking Updates Matrix Manager Block -->
+                <div class="studio-center-panel" id="adminOrderEditorArea" style="flex: 1; min-width: 320px; margin: 0;">
+                    <h3 style="font-family:'Playfair Display'; margin-bottom:20px; text-transform:uppercase;">Logistics Manager</h3>
+                    <div class="form-group"><label>Target Order Reference ID</label><input type="text" id="mngOrderId" placeholder="ORD-XXXXX"></div>
+                    <div class="form-group">
+                        <label>Update State Milestone</label>
+                        <select id="mngStatus">
+                            <option value="Ordered">Ordered (Received)</option>
+                            <option value="Packed">Packed (Ready to Ship)</option>
+                            <option value="In Transit">In Transit (Dispatched)</option>
+                            <option value="Delivered">Delivered (Acquired)</option>
+                        </select>
+                    </div>
+                    <div class="form-group"><label>Current Transit Checkpoint Location</label><input type="text" id="mngLocation" placeholder="e.g. Dispatch Atelier Hub, Jaipur"></div>
+                    <div class="form-group"><label>Estimated Luxury Arrival Schedule</label><input type="text" id="mngTime" placeholder="e.g. Within 24-48 Hours"></div>
+                    <button type="button" class="submit-btn" style="background:#2b5a84;" onclick="updateOrderStatusByOwner()">Dispatch Updates</button>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- POPUP MODALS FRAME LAYOUT 1: PRIVATE SHIPPING ENTRY LAYOUT -->
+    <div id="addressModal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn" id="closeAddress">&times;</span>
+            <h2 style="font-family:'Playfair Display'; margin-bottom:5px;">Private Shipping Allocation</h2>
+            <p class="modal-subtitle" id="checkoutItemDetails" style="font-weight: 500; color: #2b5a84;"></p>
+            <form id="addressForm">
+                <div class="form-group"><label>Recipient Signature Name</label><input type="text" id="shipName" required></div>
+                <div class="form-group"><label>Active Communication Contact Line</label><input type="tel" id="shipPhone" required></div>
+                <div class="form-group"><label>Maison Street Address & Landmark</label><input type="text" id="shipStreet" required></div>
+                <div style="display: flex; gap: 10px;">
+                    <div class="form-group" style="flex: 1;"><label>City</label><input type="text" id="shipCity" required></div>
+                    <div class="form-group" style="flex: 1;"><label>Postal Region Pincode</label><input type="text" id="shipPincode" maxlength="6" required></div>
+                </div>
+                <button type="submit" class="submit-btn">Proceed to Secure Acquisition Channel</button>
+            </form>
+        </div>
+    </div>
+
+    <footer><p>&copy; 2026 AURA MAISON. All rights reserved.</p></footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
